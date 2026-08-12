@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Von Louie Music — Magkasama</title>
+<meta name="description" content="Magkasama, the new single from Von Louie Music. Listen now.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:        #0A0D13;
+    --bg-2:      #121826;
+    --glass:     rgba(255,255,255,0.035);
+    --glass-brd: rgba(255,255,255,0.09);
+    --cream:     #EDF2F6;
+    --cream-dim: #9CACC0;
+    --cream-dimmer: #5D6B80;
+    --gold:      #6FA9E0;
+    --gold-lt:   #7FE0D2;
+    --rust:      #7C6CF0;
+    --grad:      linear-gradient(135deg, var(--gold-lt), var(--gold) 45%, var(--rust));
+
+    --display: 'Fraunces', serif;
+    --body:    'Work Sans', sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+
+    --wrap: 1160px;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    background:
+      radial-gradient(ellipse 1000px 700px at 12% -8%, rgba(124,108,240,0.16), transparent 55%),
+      radial-gradient(ellipse 900px 700px at 92% 8%, rgba(111,169,224,0.13), transparent 55%),
+      var(--bg);
+    color:var(--cream);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--gold); color:var(--bg); }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{ max-width:var(--wrap); margin:0 auto; padding:0 32px; }
+
+  .grain{
+    position:fixed; inset:0; z-index:5; pointer-events:none;
+    opacity:0.028; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px; height:1px;
+    background:linear-gradient(90deg, var(--gold), transparent);
+    display:inline-block;
+  }
+
+  .grad-text{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:80;
+    padding:20px 24px 0;
+  }
+  .nav-inner{
+    max-width:var(--wrap);
+    margin:0 auto;
+    height:64px;
+    padding:0 22px 0 26px;
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(18,13,10,0.62);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid var(--glass-brd);
+    border-radius:999px;
+    box-shadow:0 8px 30px -14px rgba(0,0,0,0.6);
+    transition:border-color 0.3s ease;
+  }
+  .wordmark{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:18px;
+    letter-spacing:0.01em;
+  }
+  .wordmark em{ color:var(--gold); font-style:italic; font-weight:400; }
+  .navlinks{ display:flex; gap:8px; align-items:center; }
+  .navlinks a:not(.nav-cta){
+    font-size:13px;
+    font-family:var(--body);
+    font-weight:500;
+    letter-spacing:0.01em;
+    color:var(--cream-dim);
+    padding:9px 16px;
+    border-radius:999px;
+    transition:color 0.25s ease, background 0.25s ease;
+  }
+  .navlinks a:not(.nav-cta):hover{ color:var(--cream); background:var(--glass); }
+  .nav-cta{
+    background:var(--grad);
+    color:var(--bg) !important;
+    padding:10px 20px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    box-shadow:0 6px 20px -6px rgba(111,169,224,0.5);
+    transition:transform 0.25s var(--ease), box-shadow 0.25s ease;
+    display:inline-block;
+  }
+  .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -6px rgba(111,169,224,0.65); }
+
+  .hamburger{
+    display:none;
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    align-items:center; justify-content:center;
+    flex-direction:column; gap:4px;
+    cursor:pointer;
+  }
+  .hamburger span{ width:15px; height:1.5px; background:var(--cream); display:block; transition:0.25s ease; }
+
+  .mobile-panel{
+    max-width:var(--wrap); margin:8px auto 0; padding:0 22px;
+    display:none;
+  }
+  .mobile-panel.open{
+    display:flex; flex-direction:column; gap:4px;
+    background:rgba(18,13,10,0.9);
+    backdrop-filter:blur(18px);
+    border:1px solid var(--glass-brd);
+    border-radius:22px;
+    padding:14px;
+  }
+  .mobile-panel a{
+    padding:12px 14px; border-radius:12px; font-size:14px; color:var(--cream-dim);
+  }
+  .mobile-panel a:hover{ background:var(--glass); color:var(--cream); }
+
+  @media (min-width:761px){ .hamburger, .mobile-panel{ display:none !important; } }
+  @media (max-width:760px){
+    .navlinks a:not(.nav-cta){ display:none; }
+    .hamburger{ display:flex; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 60px;
+    overflow:hidden;
+  }
+
+  #waveform{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:130px;
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    padding:0 4px;
+    opacity:0.4;
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg, transparent, black 60%);
+    mask-image:linear-gradient(180deg, transparent, black 60%);
+  }
+  #waveform .bar{
+    flex:1;
+    min-width:2px;
+    border-radius:3px 3px 0 0;
+    transform-origin:bottom;
+    animation:pulse 3.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scaleY(1); }
+    50%{ transform:scaleY(0.7); }
+  }
+
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:70px;
+    align-items:center;
+    padding-top:36px;
+  }
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; gap:52px; }
+  }
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(54px, 8.5vw, 104px);
+    line-height:0.94;
+    letter-spacing:-0.015em;
+    margin:20px 0 22px;
+  }
+  .hero h1 em{ font-style:italic; font-weight:400; }
+
+  .hero .lede{
+    font-size:17.5px;
+    color:var(--cream-dim);
+    max-width:44ch;
+    margin-bottom:32px;
+  }
+
+  .meta-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+  .meta-chip{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--cream-dim);
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    padding:8px 14px;
+    border-radius:999px;
+  }
+  .meta-chip b{ color:var(--cream); font-weight:500; }
+
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:15px 28px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    transition:transform 0.28s var(--ease), box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+  }
+  .btn-primary{ background:var(--grad); color:var(--bg); box-shadow:0 10px 30px -10px rgba(111,169,224,0.55); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 36px -10px rgba(111,169,224,0.7); }
+  .btn-outline{ border:1px solid var(--glass-brd); color:var(--cream); background:var(--glass); }
+  .btn-outline:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+
+  .art-stack{ position:relative; max-width:400px; margin:0 auto; }
+  .art-stack .glow{
+    position:absolute; inset:-40px;
+    background:radial-gradient(circle, rgba(124,108,240,0.24), transparent 65%);
+    filter:blur(10px);
+    z-index:0;
+  }
+  .art-frame{
+    position:relative;
+    border-radius:26px;
+    padding:10px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+    border:1px solid var(--glass-brd);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,0.7);
+  }
+  .art-frame img{ border-radius:18px; width:100%; }
+  .art-badge{
+    position:absolute; bottom:-18px; left:50%; transform:translateX(-50%);
+    background:rgba(18,13,10,0.85);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--glass-brd);
+    padding:10px 22px;
+    border-radius:999px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    color:var(--cream-dim);
+    white-space:nowrap;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:130px 0; position:relative; }
+  .section-head{ margin-bottom:56px; max-width:56ch; }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(32px, 4vw, 46px);
+    margin-top:16px;
+    line-height:1.1;
+  }
+  .section-head h2 em{ font-style:italic; color:var(--gold); font-weight:400; }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  .glass-card{
+    background:var(--glass);
+    border:1px solid var(--glass-brd);
+    border-radius:24px;
+    backdrop-filter:blur(14px);
+    transition:transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .glass-card:hover{ transform:translateY(-4px); border-color:rgba(111,169,224,0.35); box-shadow:0 24px 50px -24px rgba(0,0,0,0.55); }
+
+  /* ---------- LISTEN CAROUSEL ---------- */
+  .carousel{ position:relative; }
+  .carousel-viewport{ overflow:hidden; margin:0 -6px; }
+  .carousel-track{
+    display:flex;
+    gap:22px;
+    padding:6px 6px 6px calc(9%);
+    transition:transform 0.7s var(--ease);
+    will-change:transform;
+    cursor:grab;
+  }
+  .carousel-track:active{ cursor:grabbing; }
+
+  .track-card{
+    position:relative;
+    flex:0 0 78%;
+    max-width:520px;
+    border-radius:28px;
+    overflow:hidden;
+    padding:30px;
+    border:1px solid var(--glass-brd);
+    transform:scale(0.92);
+    opacity:0.5;
+    transition:transform 0.7s var(--ease), opacity 0.7s var(--ease);
+    isolation:isolate;
+  }
+  .track-card.active{ transform:scale(1); opacity:1; }
+  @media (max-width:640px){ .track-card{ flex-basis:88%; } }
+
+  .card-bg{ position:absolute; inset:0; z-index:-2; background:#0D111C; overflow:hidden; }
+  .card-bg span{
+    position:absolute;
+    width:60%; height:60%;
+    border-radius:50%;
+    filter:blur(50px);
+    opacity:0.75;
+    animation:drift 14s ease-in-out infinite alternate;
+  }
+  .card-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:rgba(10,13,19,0.28);
+    backdrop-filter:blur(0.5px);
+  }
+  .bg-a span:nth-child(1){ background:#5FE0D0; top:-15%; left:-10%; animation-delay:0s; }
+  .bg-a span:nth-child(2){ background:#7C6CF0; bottom:-20%; right:-10%; animation-delay:-4s; }
+  .bg-a span:nth-child(3){ background:#3E7FE0; top:30%; left:40%; width:45%; height:45%; animation-delay:-8s; }
+
+  .bg-b span:nth-child(1){ background:#B15CE0; top:-18%; right:-12%; animation-delay:-2s; }
+  .bg-b span:nth-child(2){ background:#4FB8E8; bottom:-18%; left:-8%; animation-delay:-6s; }
+  .bg-b span:nth-child(3){ background:#6C6CF0; top:35%; left:30%; width:40%; height:40%; animation-delay:-10s; }
+
+  @keyframes drift{
+    0%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(6%,-8%) scale(1.15); }
+    100%{ transform:translate(-8%,6%) scale(0.95); }
+  }
+
+  .track-card .tk-label{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--cream);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.16);
+    padding:6px 14px;
+    border-radius:999px;
+    backdrop-filter:blur(8px);
+  }
+  .track-card .player-wrap{
+    background:rgba(10,13,19,0.5);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:8px;
+    backdrop-filter:blur(6px);
+  }
+  .track-card iframe{ border-radius:12px; display:block; }
+
+  .carousel-nav{ display:flex; align-items:center; justify-content:center; gap:22px; margin-top:34px; }
+  .car-btn{
+    width:46px; height:46px; border-radius:50%;
+    background:var(--glass); border:1px solid var(--glass-brd);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; color:var(--cream);
+    transition:border-color 0.25s ease, transform 0.25s var(--ease), background 0.25s ease;
+  }
+  .car-btn:hover{ border-color:var(--gold); transform:translateY(-2px); background:rgba(255,255,255,0.06); }
+  .car-dots{ display:flex; gap:9px; }
+  .car-dot{ width:8px; height:8px; border-radius:50%; background:var(--glass-brd); border:none; transition:background 0.3s ease, transform 0.3s ease; cursor:pointer; }
+  .car-dot.active{ background:var(--grad); transform:scale(1.3); }
+
+  .stream-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:40px; justify-content:center; }
+  .stream-pill{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    padding:11px 20px;
+    border-radius:999px;
+    border:1px solid var(--glass-brd);
+    background:var(--glass);
+    color:var(--cream-dim);
+    transition:border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+  }
+  .stream-pill:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-2px); }
+
+  /* ---------- STORY ---------- */
+  .story-card{ padding:56px; }
+  .story-layout{ display:grid; grid-template-columns:auto 1fr; gap:40px; align-items:start; }
+  @media (max-width:820px){ .story-layout{ grid-template-columns:1fr; gap:20px; } .story-card{ padding:36px 28px; } }
+
+  .story-mark{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:100px;
+    line-height:0.6;
+    background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0.85;
+  }
+  .story-body p{ color:var(--cream-dim); font-size:16.5px; max-width:64ch; margin-bottom:20px; }
+  .story-body p:first-child{ font-family:var(--display); font-size:23px; color:var(--cream); line-height:1.5; }
+  .story-body p:last-child{ margin-bottom:0; font-family:var(--mono); font-size:12.5px; color:var(--cream-dimmer); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:0.68fr 1.32fr; gap:60px; align-items:center; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-portrait{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:26px;
+    overflow:hidden;
+    padding:8px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+    border:1px solid var(--glass-brd);
+    box-shadow:0 36px 70px -28px rgba(0,0,0,0.65);
+  }
+  .about-portrait .frame{ position:relative; width:100%; height:100%; border-radius:20px; overflow:hidden; }
+  .about-portrait img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; filter:contrast(1.05) saturate(1.03); }
+  .about-portrait .frame::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(18,13,10,0) 55%, rgba(18,13,10,0.5) 100%);
+  }
+  .about-body p{ color:var(--cream-dim); margin-bottom:18px; max-width:60ch; font-size:16px; }
+  .about-body strong{ color:var(--cream); font-weight:600; }
+  .about-note{ font-family:var(--mono); font-size:12.5px; color:var(--cream-dimmer); }
+
+  /* ---------- CONNECT ---------- */
+  .connect-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; }
+  @media (max-width:820px){ .connect-grid{ grid-template-columns:1fr; } }
+
+  .social-list{ padding:12px 32px; }
+  .social-list a{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:19px 0;
+    border-bottom:1px solid var(--glass-brd);
+    font-family:var(--display);
+    font-size:21px;
+    transition:color 0.25s ease, padding-left 0.25s ease;
+  }
+  .social-list a:last-child{ border-bottom:none; }
+  .social-list a:hover{ color:var(--gold); padding-left:8px; }
+  .social-list a .arrow{ font-family:var(--mono); font-size:13px; color:var(--cream-dimmer); }
+
+  .contact-card{ padding:34px; display:flex; flex-direction:column; }
+  .contact-card h3{ font-family:var(--display); font-weight:500; font-size:21px; margin-bottom:10px; }
+  .contact-card p{ color:var(--cream-dim); font-size:14.5px; margin-bottom:22px; }
+  .contact-card a.btn{ width:100%; justify-content:center; }
+  .contact-card .phone{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:13px; color:var(--cream-dimmer); }
+
+  footer{
+    padding:36px 0 44px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--cream-dimmer);
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="wordmark">Von Louie <em>Music</em></div>
+    <div class="navlinks">
+      <a href="#listen">Listen</a>
+      <a href="#story">The Song</a>
+      <a href="#about">About</a>
+      <a href="#connect" class="nav-cta">Connect</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#listen">Listen</a>
+    <a href="#story">The Song</a>
+    <a href="#about">About</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div id="waveform"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">New Single · Out Now</div>
+      <h1>Magka<em class="grad-text">sama</em></h1>
+      <p class="lede">A song about staying, even when staying is the harder choice — and about the people who make "together" feel like home.</p>
+
+      <div class="meta-row">
+        <span class="meta-chip">Released <b>Aug 8, 2026</b></span>
+        <span class="meta-chip">Duration <b>5:06</b></span>
+        <span class="meta-chip">Artist <b>Von Louie Music</b></span>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#listen">▸ Listen to Magkasama</a>
+        <a class="btn btn-outline" href="https://open.spotify.com/track/3Y0Kd1BXmhxKG9ncNAUV8B" target="_blank" rel="noopener">Open in Spotify</a>
+      </div>
+    </div>
+
+    <div class="art-stack">
+      <div class="glow"></div>
+      <div class="art-frame">
+        <img src="https://i.scdn.co/image/ab67616d0000b2734128afb4cf22d7dc0e7f452e" alt="Magkasama single cover art">
+      </div>
+      <div class="art-badge">MAGKASAMA — SINGLE — 2026</div>
+    </div>
+  </div>
+</header>
+
+<section id="listen">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Listen</div>
+      <h2>Two ways to sit with <em>Magkasama</em></h2>
+    </div>
+
+    <div class="carousel reveal">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="carTrack">
+          <div class="track-card active" data-index="0">
+            <div class="card-bg bg-a"><span></span><span></span><span></span></div>
+            <span class="tk-label">● Original</span>
+            <div class="player-wrap">
+              <iframe src="https://open.spotify.com/embed/track/3Y0Kd1BXmhxKG9ncNAUV8B?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="track-card" data-index="1">
+            <div class="card-bg bg-b"><span></span><span></span><span></span></div>
+            <span class="tk-label">● Acoustic</span>
+            <div class="player-wrap">
+              <iframe src="https://open.spotify.com/embed/track/5xvDa4kQ83uvPEUxJ8w0Sc?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <button class="car-btn" id="carPrev" aria-label="Previous track">‹</button>
+        <div class="car-dots" id="carDots"></div>
+        <button class="car-btn" id="carNext" aria-label="Next track">›</button>
+      </div>
+    </div>
+
+    <div class="stream-row reveal">
+      <a class="stream-pill" href="https://open.spotify.com/track/3Y0Kd1BXmhxKG9ncNAUV8B" target="_blank" rel="noopener">Spotify ↗</a>
+      <a class="stream-pill" href="#">Apple Music — add link</a>
+      <a class="stream-pill" href="#">YouTube Music — add link</a>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Story</div>
+      <h2>Why <em>Magkasama</em></h2>
+    </div>
+
+    <div class="story-card glass-card reveal">
+      <div class="story-layout">
+        <div class="story-mark">"</div>
+        <div class="story-body">
+          <p>Magkasama started as a voice memo — a few chords on a nylon-string guitar, recorded late at night, no plan to finish it.</p>
+          <p>It's about the kind of togetherness that doesn't announce itself. Not grand gestures — just someone who stays through the ordinary days, and how that ordinary, over time, becomes the thing you'd protect most.</p>
+          <p>— This space is a placeholder for the real story. Swap this copy for your own words whenever you're ready; it'll mean more coming from you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-portrait reveal">
+      <div class="frame"><img src="portrait.jpg" alt="Von Louie, singer-songwriter, with his guitar"></div>
+    </div>
+    <div class="about-body reveal">
+      <div class="eyebrow">About</div>
+      <h2 style="font-family:var(--display); font-weight:500; font-size:clamp(30px,4vw,40px); margin:16px 0 24px;">Von Louie <em style="font-style:italic;color:var(--gold);font-weight:400;">Music</em></h2>
+      <p>Von Louie Music is an independent singer-songwriter writing acoustic, folk-leaning songs that lean on plain, honest language — the kind of songs meant to be sung quietly with a guitar, not performed at full volume.</p>
+      <p><strong>Magkasama</strong>, released August 2026, is the first single — a song about presence and staying, and the opening chapter of a longer body of work still being written.</p>
+      <p class="about-note">— This bio is a starting draft. Replace it with your own background, influences, and story.</p>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap connect-grid">
+    <div class="social-list glass-card reveal">
+      <div style="padding:20px 0 4px;">
+        <div class="eyebrow">Connect</div>
+        <h2 style="font-family:var(--display); font-weight:500; font-size:clamp(28px,3.6vw,38px); margin:16px 0 8px;">Stay <em style="font-style:italic;color:var(--gold);font-weight:400;">close</em> to the music</h2>
+      </div>
+      <a href="https://open.spotify.com/artist/2cmZg8XqnACeNXg42E7S8C" target="_blank" rel="noopener">Spotify <span class="arrow">↗ follow</span></a>
+      <a href="#">Instagram <span class="arrow">add link</span></a>
+      <a href="#">Facebook <span class="arrow">add link</span></a>
+      <a href="#">TikTok <span class="arrow">add link</span></a>
+      <a href="#">YouTube <span class="arrow">add link</span></a>
+    </div>
+
+    <div class="contact-card glass-card reveal">
+      <h3>Booking & inquiries</h3>
+      <p>For shows, collaborations, or press — reach out directly.</p>
+      <a class="btn btn-primary" href="mailto:vonlouiemusic@gmail.com">Email Von Louie</a>
+      <p class="phone">09153755967 / 09988825676</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:16px;">
+    <span>© 2026 Von Louie Music</span>
+    <span>Site by Nex Genix Creative Solutions</span>
+  </div>
+</footer>
+
+<script>
+  // build waveform with smooth gold -> rust gradient across bars
+  const wf = document.getElementById('waveform');
+  const bars = 100;
+  function lerp(a,b,t){ return Math.round(a + (b-a)*t); }
+  const c1 = [127,224,210]; // gold-lt (cool teal)
+  const c2 = [124,108,240]; // rust (indigo)
+  for(let i=0;i<bars;i++){
+    const bar = document.createElement('div');
+    const h = 16 + Math.random()*90;
+    const t = (Math.sin(i/9) + 1) / 2;
+    const r = lerp(c1[0],c2[0],t), g = lerp(c1[1],c2[1],t), b = lerp(c1[2],c2[2],t);
+    bar.className = 'bar';
+    bar.style.height = h + 'px';
+    bar.style.background = `rgb(${r},${g},${b})`;
+    bar.style.animationDelay = (Math.random()*3.4).toFixed(2) + 's';
+    wf.appendChild(bar);
+  }
+
+  // ---- carousel ----
+  (function(){
+    const track = document.getElementById('carTrack');
+    const slides = Array.from(track.children);
+    const dotsWrap = document.getElementById('carDots');
+    const prevBtn = document.getElementById('carPrev');
+    const nextBtn = document.getElementById('carNext');
+    let index = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'car-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      d.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(d);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function slideMetrics(){
+      const cardWidth = slides[0].getBoundingClientRect().width;
+      const gap = 22;
+      const viewport = track.parentElement.getBoundingClientRect().width;
+      const basePad = viewport * 0.09;
+      return { cardWidth, gap, basePad };
+    }
+
+    function update(){
+      const { cardWidth, gap } = slideMetrics();
+      const offset = index * (cardWidth + gap);
+      track.style.transform = `translateX(${-offset}px)`;
+      slides.forEach((s,i)=> s.classList.toggle('active', i === index));
+      dots.forEach((d,i)=> d.classList.toggle('active', i === index));
+    }
+
+    function go(i){
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      update();
+    }
+
+    prevBtn.addEventListener('click', ()=> go(index - 1));
+    nextBtn.addEventListener('click', ()=> go(index + 1));
+    window.addEventListener('resize', update);
+
+    // drag / swipe
+    let startX = 0, dragging = false, delta = 0;
+    function pointerDown(x){ dragging = true; startX = x; delta = 0; track.style.transition = 'none'; }
+    function pointerMove(x){ if(!dragging) return; delta = x - startX; const { cardWidth, gap } = slideMetrics(); const offset = index*(cardWidth+gap) - delta; track.style.transform = `translateX(${-offset}px)`; }
+    function pointerUp(){
+      if(!dragging) return;
+      dragging = false;
+      track.style.transition = '';
+      if (Math.abs(delta) > 60){ go(index + (delta < 0 ? 1 : -1)); } else { update(); }
+    }
+    track.addEventListener('mousedown', e => pointerDown(e.clientX));
+    window.addEventListener('mousemove', e => pointerMove(e.clientX));
+    window.addEventListener('mouseup', pointerUp);
+    track.addEventListener('touchstart', e => pointerDown(e.touches[0].clientX), {passive:true});
+    track.addEventListener('touchmove', e => pointerMove(e.touches[0].clientX), {passive:true});
+    track.addEventListener('touchend', pointerUp);
+
+    update();
+  })();
+
+  // scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  items.forEach(i=>io.observe(i));
+
+  // mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const panel = document.getElementById('mobilePanel');
+  hamburger.addEventListener('click', ()=>{
+    const open = panel.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=>{
+    panel.classList.remove('open');
+    hamburger.setAttribute('aria-expanded','false');
+  }));
+</script>
+
+</body>
+</html>
