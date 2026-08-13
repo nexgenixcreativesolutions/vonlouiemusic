@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Von Louie Music — Magkasama</title>
 <meta name="description" content="Magkasama, the new single from Von Louie Music. Listen now.">
+<link rel="canonical" href="https://vonlouiemusic.example/">
+
+<meta property="og:type" content="music.song">
+<meta property="og:title" content="Von Louie Music — Magkasama">
+<meta property="og:description" content="Magkasama, the new single from Von Louie Music. Listen now.">
+<meta property="og:image" content="https://i.scdn.co/image/ab67616d0000b2734128afb4cf22d7dc0e7f452e">
+<meta property="og:url" content="https://vonlouiemusic.example/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Von Louie Music — Magkasama">
+<meta name="twitter:description" content="Magkasama, the new single from Von Louie Music. Listen now.">
+<meta name="twitter:image" content="https://i.scdn.co/image/ab67616d0000b2734128afb4cf22d7dc0e7f452e">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,17 +23,18 @@
 
 <style>
   :root{
-    --bg:        #0A0D13;
-    --bg-2:      #121826;
+    --bg:        #04090F;
+    --bg-2:      #0A1C28;
     --glass:     rgba(255,255,255,0.035);
     --glass-brd: rgba(255,255,255,0.09);
-    --cream:     #EDF2F6;
-    --cream-dim: #9CACC0;
-    --cream-dimmer: #5D6B80;
-    --gold:      #6FA9E0;
-    --gold-lt:   #7FE0D2;
-    --rust:      #7C6CF0;
+    --cream:     #EFE1D0;
+    --cream-dim: #ABA59A;
+    --cream-dimmer: #63707A;
+    --gold:      #93B4C1;
+    --gold-lt:   #EFE1D0;
+    --rust:      #123B48;
     --grad:      linear-gradient(135deg, var(--gold-lt), var(--gold) 45%, var(--rust));
+    --grad-btn:  linear-gradient(135deg, #F2E7D8, #C7B9A5 45%, #8FAFBC);
 
     --display: 'Fraunces', serif;
     --body:    'Work Sans', sans-serif;
@@ -41,8 +53,8 @@
 
   body{
     background:
-      radial-gradient(ellipse 1000px 700px at 12% -8%, rgba(124,108,240,0.16), transparent 55%),
-      radial-gradient(ellipse 900px 700px at 92% 8%, rgba(111,169,224,0.13), transparent 55%),
+      radial-gradient(ellipse 1000px 700px at 12% -8%, rgba(18,59,72,0.22), transparent 55%),
+      radial-gradient(ellipse 900px 700px at 92% 8%, rgba(147,180,193,0.14), transparent 55%),
       var(--bg);
     color:var(--cream);
     font-family:var(--body);
@@ -134,17 +146,17 @@
   }
   .navlinks a:not(.nav-cta):hover{ color:var(--cream); background:var(--glass); }
   .nav-cta{
-    background:var(--grad);
+    background:var(--grad-btn);
     color:var(--bg) !important;
     padding:10px 20px;
     border-radius:999px;
     font-size:13px;
     font-weight:600;
-    box-shadow:0 6px 20px -6px rgba(111,169,224,0.5);
+    box-shadow:0 6px 20px -6px rgba(147,180,193,0.45);
     transition:transform 0.25s var(--ease), box-shadow 0.25s ease;
     display:inline-block;
   }
-  .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -6px rgba(111,169,224,0.65); }
+  .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -6px rgba(147,180,193,0.6); }
 
   .hamburger{
     display:none;
@@ -269,15 +281,15 @@
     letter-spacing:0.01em;
     transition:transform 0.28s var(--ease), box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease, color 0.28s ease;
   }
-  .btn-primary{ background:var(--grad); color:var(--bg); box-shadow:0 10px 30px -10px rgba(111,169,224,0.55); }
-  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 36px -10px rgba(111,169,224,0.7); }
+  .btn-primary{ background:var(--grad-btn); color:var(--bg); box-shadow:0 10px 30px -10px rgba(147,180,193,0.5); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 36px -10px rgba(147,180,193,0.65); }
   .btn-outline{ border:1px solid var(--glass-brd); color:var(--cream); background:var(--glass); }
   .btn-outline:hover{ border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
 
   .art-stack{ position:relative; max-width:400px; margin:0 auto; }
   .art-stack .glow{
     position:absolute; inset:-40px;
-    background:radial-gradient(circle, rgba(124,108,240,0.24), transparent 65%);
+    background:radial-gradient(circle, rgba(18,59,72,0.35), transparent 65%);
     filter:blur(10px);
     z-index:0;
   }
@@ -330,7 +342,7 @@
     backdrop-filter:blur(14px);
     transition:transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
   }
-  .glass-card:hover{ transform:translateY(-4px); border-color:rgba(111,169,224,0.35); box-shadow:0 24px 50px -24px rgba(0,0,0,0.55); }
+  .glass-card:hover{ transform:translateY(-4px); border-color:rgba(147,180,193,0.3); box-shadow:0 24px 50px -24px rgba(0,0,0,0.55); }
 
   /* ---------- LISTEN CAROUSEL ---------- */
   .carousel{ position:relative; }
@@ -376,13 +388,13 @@
     background:rgba(10,13,19,0.28);
     backdrop-filter:blur(0.5px);
   }
-  .bg-a span:nth-child(1){ background:#5FE0D0; top:-15%; left:-10%; animation-delay:0s; }
-  .bg-a span:nth-child(2){ background:#7C6CF0; bottom:-20%; right:-10%; animation-delay:-4s; }
-  .bg-a span:nth-child(3){ background:#3E7FE0; top:30%; left:40%; width:45%; height:45%; animation-delay:-8s; }
+  .bg-a span:nth-child(1){ background:#1B5568; top:-15%; left:-10%; animation-delay:0s; }
+  .bg-a span:nth-child(2){ background:#6E8492; bottom:-20%; right:-10%; animation-delay:-4s; }
+  .bg-a span:nth-child(3){ background:#123246; top:30%; left:40%; width:45%; height:45%; animation-delay:-8s; }
 
-  .bg-b span:nth-child(1){ background:#B15CE0; top:-18%; right:-12%; animation-delay:-2s; }
-  .bg-b span:nth-child(2){ background:#4FB8E8; bottom:-18%; left:-8%; animation-delay:-6s; }
-  .bg-b span:nth-child(3){ background:#6C6CF0; top:35%; left:30%; width:40%; height:40%; animation-delay:-10s; }
+  .bg-b span:nth-child(1){ background:#EFE1D0; top:-18%; right:-12%; animation-delay:-2s; }
+  .bg-b span:nth-child(2){ background:#1B5568; bottom:-18%; left:-8%; animation-delay:-6s; }
+  .bg-b span:nth-child(3){ background:#6E8492; top:35%; left:30%; width:40%; height:40%; animation-delay:-10s; }
 
   @keyframes drift{
     0%{ transform:translate(0,0) scale(1); }
@@ -484,6 +496,33 @@
   .about-body strong{ color:var(--cream); font-weight:600; }
   .about-note{ font-family:var(--mono); font-size:12.5px; color:var(--cream-dimmer); }
 
+  /* ---------- GIGS ---------- */
+  .gig-list{ display:flex; flex-direction:column; gap:16px; }
+  .gig-card{
+    display:grid;
+    grid-template-columns:110px 1fr auto;
+    align-items:center;
+    gap:26px;
+    padding:24px 28px;
+  }
+  @media (max-width:640px){
+    .gig-card{ grid-template-columns:1fr; text-align:left; gap:14px; }
+  }
+  .gig-date{
+    font-family:var(--display);
+    line-height:1;
+    border-right:1px solid var(--glass-brd);
+    padding-right:26px;
+  }
+  @media (max-width:640px){ .gig-date{ border-right:none; border-bottom:1px solid var(--glass-brd); padding:0 0 14px; } }
+  .gig-date .day{ font-size:34px; font-weight:600; }
+  .gig-date .mon{ font-family:var(--mono); font-size:12px; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; }
+  .gig-info h3{ font-family:var(--display); font-weight:500; font-size:19px; margin-bottom:6px; }
+  .gig-info p{ font-family:var(--mono); font-size:12.5px; color:var(--cream-dimmer); letter-spacing:0.02em; }
+  .gig-info p span{ color:var(--cream-dim); }
+  .gig-card .btn-outline{ padding:11px 22px; font-size:13px; white-space:nowrap; }
+  @media (max-width:640px){ .gig-card .btn-outline{ width:100%; text-align:center; justify-content:center; } }
+
   /* ---------- CONNECT ---------- */
   .connect-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; }
   @media (max-width:820px){ .connect-grid{ grid-template-columns:1fr; } }
@@ -508,16 +547,85 @@
   .contact-card .phone{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:13px; color:var(--cream-dimmer); }
 
   footer{
-    padding:36px 0 44px;
+    padding:0 0 40px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--cream-dimmer);
+  }
+  .footer-content{
     display:flex;
     justify-content:space-between;
     align-items:center;
     flex-wrap:wrap;
     gap:16px;
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--cream-dimmer);
+    padding-top:30px;
   }
+
+  /* ---------- FOOTER SCENE (depth / vibrant glow, CSS+SVG only) ---------- */
+  .site-footer{
+    position:relative;
+    overflow:hidden;
+    border-top:1px solid var(--glass-brd);
+    background:radial-gradient(ellipse 900px 500px at 50% 115%, rgba(18,59,72,0.4), transparent 60%), var(--bg);
+  }
+  .footer-scene{
+    position:relative;
+    height:280px;
+    overflow:hidden;
+  }
+  @media (max-width:640px){ .footer-scene{ height:200px; } }
+
+  .fs-stars{ position:absolute; inset:0; will-change:transform; }
+  .fs-star{ position:absolute; width:2px; height:2px; border-radius:50%; background:var(--cream-dim); animation:fs-twinkle 4.5s ease-in-out infinite; }
+  @keyframes fs-twinkle{ 0%,100%{ opacity:0.15; } 50%{ opacity:0.85; } }
+
+  .fs-glow-wrap{
+    position:absolute; left:50%; bottom:14%;
+    width:60%; max-width:460px; aspect-ratio:1;
+    transform:translateX(-50%);
+    will-change:transform;
+  }
+  .fs-glow{
+    width:100%; height:100%;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(239,225,208,0.22), rgba(18,59,72,0.22) 45%, transparent 72%);
+    filter:blur(28px);
+    animation:fs-pulse 6s ease-in-out infinite;
+  }
+  @keyframes fs-pulse{
+    0%,100%{ opacity:0.7; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.08); }
+  }
+
+  .fs-figure-wrap{
+    position:absolute; left:50%; bottom:10px;
+    width:110px; transform:translateX(-50%);
+    will-change:transform;
+  }
+  .fs-figure{
+    animation:fs-breathe 6.5s ease-in-out infinite;
+    filter:drop-shadow(0 0 18px rgba(239,225,208,0.22));
+  }
+  @keyframes fs-breathe{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-7px); }
+  }
+  .fs-figure svg{ display:block; width:100%; height:auto; }
+  .fs-figure .fs-accent{ stroke:var(--gold); }
+
+  .fs-hill{
+    position:absolute; left:-6%; right:-6%; bottom:-2px; height:120px;
+    background:var(--bg);
+    clip-path:polygon(0% 100%, 0% 62%, 14% 48%, 30% 58%, 46% 34%, 62% 54%, 79% 40%, 100% 56%, 100% 100%);
+  }
+
+  .footer-scene.in-view .fs-glow,
+  .footer-scene.in-view .fs-figure{
+    animation-play-state:running;
+  }
+  .fs-glow, .fs-figure{ animation-play-state:paused; opacity:0; transition:opacity 1s ease; }
+  .footer-scene.in-view .fs-glow{ opacity:0.7; }
+  .footer-scene.in-view .fs-figure{ opacity:1; }
 </style>
 </head>
 <body>
@@ -530,6 +638,7 @@
     <div class="navlinks">
       <a href="#listen">Listen</a>
       <a href="#story">The Song</a>
+      <a href="#gigs">Shows</a>
       <a href="#about">About</a>
       <a href="#connect" class="nav-cta">Connect</a>
     </div>
@@ -540,6 +649,7 @@
   <div class="mobile-panel" id="mobilePanel">
     <a href="#listen">Listen</a>
     <a href="#story">The Song</a>
+    <a href="#gigs">Shows</a>
     <a href="#about">About</a>
     <a href="#connect">Connect</a>
   </div>
@@ -636,6 +746,35 @@
   </div>
 </section>
 
+<section id="gigs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Live</div>
+      <h2>Upcoming <em>shows</em></h2>
+    </div>
+
+    <div class="gig-list">
+      <div class="gig-card glass-card reveal">
+        <div class="gig-date"><div class="day">14</div><div class="mon">Sep 2026</div></div>
+        <div class="gig-info">
+          <h3>Acoustic Night — sample listing</h3>
+          <p><span>7:00 PM</span> · Venue name, Zamboanga City</p>
+        </div>
+        <a class="btn btn-outline" href="#connect">Details</a>
+      </div>
+      <div class="gig-card glass-card reveal">
+        <div class="gig-date"><div class="day">28</div><div class="mon">Sep 2026</div></div>
+        <div class="gig-info">
+          <h3>Open Mic Feature — sample listing</h3>
+          <p><span>8:30 PM</span> · Venue name, Zamboanga City</p>
+        </div>
+        <a class="btn btn-outline" href="#connect">Details</a>
+      </div>
+    </div>
+    <p class="about-note reveal" style="margin-top:24px;">— Placeholder dates. Replace with real gigs, venues, and ticket links as shows get booked.</p>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap about-grid">
     <div class="about-portrait reveal">
@@ -674,9 +813,34 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:16px;">
+<footer class="site-footer">
+  <div class="footer-scene" id="footerScene">
+    <div class="fs-stars" id="fsStars"></div>
+    <div class="fs-glow-wrap" id="fsGlow"><div class="fs-glow"></div></div>
+    <div class="fs-hill"></div>
+    <div class="fs-figure-wrap" id="fsFigure">
+      <div class="fs-figure">
+        <svg viewBox="0 0 160 170" aria-hidden="true">
+          <ellipse cx="80" cy="152" rx="52" ry="10" fill="rgba(0,0,0,0.4)"></ellipse>
+          <path d="M55 40 Q80 26 105 40 L112 128 Q80 146 48 128 Z" fill="#000000"></path>
+          <circle cx="80" cy="26" r="17" fill="#000000"></circle>
+          <g transform="translate(26,66) rotate(-16)">
+            <rect x="-2.5" y="-38" width="5" height="42" class="fs-accent" fill="none" stroke-width="3"></rect>
+            <ellipse cx="0" cy="26" rx="24" ry="32" class="fs-accent" fill="none" stroke-width="3"></ellipse>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap footer-content">
     <span>© 2026 Von Louie Music</span>
+    <nav style="display:flex; gap:22px; font-family:var(--mono); font-size:12px;">
+      <a href="#listen" style="color:var(--cream-dimmer);">Listen</a>
+      <a href="#gigs" style="color:var(--cream-dimmer);">Shows</a>
+      <a href="#about" style="color:var(--cream-dimmer);">About</a>
+      <a href="#connect" style="color:var(--cream-dimmer);">Connect</a>
+    </nav>
     <span>Site by Nex Genix Creative Solutions</span>
   </div>
 </footer>
@@ -686,8 +850,8 @@
   const wf = document.getElementById('waveform');
   const bars = 100;
   function lerp(a,b,t){ return Math.round(a + (b-a)*t); }
-  const c1 = [127,224,210]; // gold-lt (cool teal)
-  const c2 = [124,108,240]; // rust (indigo)
+  const c1 = [239,225,208]; // gold-lt (warm beige)
+  const c2 = [18,59,72];    // rust (deep teal)
   for(let i=0;i<bars;i++){
     const bar = document.createElement('div');
     const h = 16 + Math.random()*90;
@@ -761,6 +925,59 @@
     track.addEventListener('touchend', pointerUp);
 
     update();
+  })();
+
+  // ---- footer scene: stars, reveal, light parallax ----
+  (function(){
+    const scene = document.getElementById('footerScene');
+    const starsWrap = document.getElementById('fsStars');
+    const glow = document.getElementById('fsGlow');
+    const figure = document.getElementById('fsFigure');
+    if(!scene) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // scatter stars
+    const starCount = 40;
+    for(let i=0;i<starCount;i++){
+      const s = document.createElement('div');
+      s.className = 'fs-star';
+      s.style.left = Math.random()*100 + '%';
+      s.style.top = Math.random()*70 + '%';
+      s.style.animationDelay = (Math.random()*4.5).toFixed(2) + 's';
+      starsWrap.appendChild(s);
+    }
+
+    // reveal once in view
+    const sceneIO = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ scene.classList.add('in-view'); sceneIO.unobserve(e.target); }
+      });
+    }, { threshold:0.25 });
+    sceneIO.observe(scene);
+
+    // subtle mouse parallax (skipped for reduced motion / touch-only)
+    if(!reduceMotion && window.matchMedia('(hover:hover)').matches){
+      let raf = null, tx = 0, ty = 0;
+      scene.addEventListener('mousemove', (e)=>{
+        const r = scene.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        if(!raf){
+          raf = requestAnimationFrame(()=>{
+            starsWrap.style.transform = `translate(${tx*4}px, ${ty*3}px)`;
+            glow.style.transform = `translateX(calc(-50% + ${tx*10}px)) translateY(${ty*6}px)`;
+            figure.style.transform = `translateX(calc(-50% + ${tx*14}px))`;
+            raf = null;
+          });
+        }
+      });
+      scene.addEventListener('mouseleave', ()=>{
+        starsWrap.style.transform = '';
+        glow.style.transform = '';
+        figure.style.transform = '';
+      });
+    }
   })();
 
   // scroll reveal
