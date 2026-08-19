@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Von Louie Music — Magkasama</title>
+<link rel="icon" type="image/png" href="ngcslogo.png">
 <meta name="description" content="Magkasama, the new single from Von Louie Music. Listen now.">
 <link rel="canonical" href="https://vonlouiemusic.example/">
 
@@ -630,12 +631,22 @@
     color:var(--cream-dimmer);
   }
   .footer-content{
-    display:flex;
-    justify-content:space-between;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
     align-items:center;
-    flex-wrap:wrap;
-    gap:16px;
-    padding-top:30px;
+    gap:18px 24px;
+    padding-top:34px;
+  }
+  .fc-left{ justify-self:start; }
+  .fc-nav{ justify-self:center; display:flex; gap:22px; }
+  .fc-nav a{ color:var(--cream-dimmer); transition:color 0.2s ease; }
+  .fc-nav a:hover{ color:var(--gold); }
+  .fc-right{ justify-self:end; display:flex; align-items:center; gap:9px; }
+  .footer-logo{ width:22px; height:22px; border-radius:6px; object-fit:cover; display:block; flex-shrink:0; }
+  @media (max-width:700px){
+    .footer-content{ grid-template-columns:1fr; justify-items:center; text-align:center; }
+    .fc-left, .fc-nav, .fc-right{ justify-self:center; }
+    .fc-nav{ flex-wrap:wrap; justify-content:center; }
   }
 
   /* ---------- SITE-WIDE STARFIELD ---------- */
@@ -759,8 +770,7 @@
 
     <div class="stream-row reveal">
       <a class="stream-pill" href="https://open.spotify.com/track/3Y0Kd1BXmhxKG9ncNAUV8B" target="_blank" rel="noopener">Spotify ↗</a>
-      <a class="stream-pill" href="#">Apple Music — add link</a>
-      <a class="stream-pill" href="#">YouTube Music — add link</a>
+      <a class="stream-pill" href="https://youtube.com/@vonlouiemusic" target="_blank" rel="noopener">YouTube ↗</a>
     </div>
   </div>
 </section>
@@ -778,7 +788,6 @@
         <div class="story-body">
           <p>Magkasama started as a voice memo — a few chords on a nylon-string guitar, recorded late at night, no plan to finish it.</p>
           <p>It's about the kind of togetherness that doesn't announce itself. Not grand gestures — just someone who stays through the ordinary days, and how that ordinary, over time, becomes the thing you'd protect most.</p>
-          <p>— This space is a placeholder for the real story. Swap this copy for your own words whenever you're ready; it'll mean more coming from you.</p>
         </div>
       </div>
     </div>
@@ -916,7 +925,6 @@
       <h2 style="font-family:var(--display); font-weight:500; font-size:clamp(30px,4vw,40px); margin:16px 0 24px;">Von Louie <em style="font-style:italic;color:var(--gold);font-weight:400;">Music</em></h2>
       <p>Von Louie Music is an independent singer-songwriter writing acoustic, folk-leaning songs that lean on plain, honest language — the kind of songs meant to be sung quietly with a guitar, not performed at full volume.</p>
       <p><strong>Magkasama</strong>, released August 2026, is the first single — a song about presence and staying, and the opening chapter of a longer body of work still being written.</p>
-      <p class="about-note">— This bio is a starting draft. Replace it with your own background, influences, and story.</p>
     </div>
   </div>
 </section>
@@ -949,10 +957,10 @@
         <h2 style="font-family:var(--display); font-weight:500; font-size:clamp(28px,3.6vw,38px); margin:16px 0 8px;">Stay <em style="font-style:italic;color:var(--gold);font-weight:400;">close</em> to the music</h2>
       </div>
       <a href="https://open.spotify.com/artist/2cmZg8XqnACeNXg42E7S8C" target="_blank" rel="noopener">Spotify <span class="arrow">↗ follow</span></a>
-      <a href="#">Instagram <span class="arrow">add link</span></a>
+      <a href="https://www.instagram.com/vonlouiemusic" target="_blank" rel="noopener">Instagram <span class="arrow">↗ follow</span></a>
       <a href="https://www.facebook.com/vonlouieacoustic" target="_blank" rel="noopener">Facebook <span class="arrow">↗ follow</span></a>
-      <a href="#">TikTok <span class="arrow">add link</span></a>
-      <a href="#">YouTube <span class="arrow">add link</span></a>
+      <a href="https://www.tiktok.com/@vonlouiemusic" target="_blank" rel="noopener">TikTok <span class="arrow">↗ follow</span></a>
+      <a href="https://youtube.com/@vonlouiemusic" target="_blank" rel="noopener">YouTube <span class="arrow">↗ follow</span></a>
     </div>
 
     <div class="contact-card glass-card reveal">
@@ -966,15 +974,18 @@
 
 <footer class="site-footer">
   <div class="wrap footer-content">
-    <span>© 2026 Von Louie Music</span>
-    <nav style="display:flex; gap:22px; font-family:var(--mono); font-size:12px;">
-      <a href="#listen" style="color:var(--cream-dimmer);">Listen</a>
-      <a href="#gigs" style="color:var(--cream-dimmer);">Shows</a>
-      <a href="#about" style="color:var(--cream-dimmer);">About</a>
-      <a href="#live" style="color:var(--cream-dimmer);">Live</a>
-      <a href="#connect" style="color:var(--cream-dimmer);">Connect</a>
+    <span class="fc-left">© 2026 Von Louie Music</span>
+    <nav class="fc-nav">
+      <a href="#listen">Listen</a>
+      <a href="#gigs">Shows</a>
+      <a href="#about">About</a>
+      <a href="#live">Live</a>
+      <a href="#connect">Connect</a>
     </nav>
-    <span>Site by Nex Genix Creative Solutions</span>
+    <span class="fc-right">
+      <img src="ngcslogo.png" alt="Nex Genix Creative Solutions logo" class="footer-logo">
+      Site by Nex Genix Creative Solutions
+    </span>
   </div>
 </footer>
 
